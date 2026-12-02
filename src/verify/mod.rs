@@ -860,14 +860,21 @@ Scaling</title><published>2025-04-16T00:00:00Z</published></entry></feed>"#;
             arxiv_id_from_doi("10.48550/arxiv.1507.07385").as_deref(),
             Some("1507.07385")
         );
-        assert_eq!(arxiv_id_from_doi("doi:10.48550/ArXiv.2512.23554").as_deref(), None, "без префикса — не DOI");
+        assert_eq!(
+            arxiv_id_from_doi("doi:10.48550/ArXiv.2512.23554").as_deref(),
+            None,
+            "без префикса — не DOI"
+        );
         assert_eq!(
             arxiv_id_from_doi("10.48550/arxiv.2512.23554").as_deref(),
             Some("2512.23554")
         );
         assert!(arxiv_id_from_doi("10.1038/nature12373").is_none());
         assert!(doi_handle_exists(r#"{"responseCode":1,"handle":"..."}"#));
-        assert!(!doi_handle_exists(r#"{"responseCode":100}"#), "100 — handle не найден");
+        assert!(
+            !doi_handle_exists(r#"{"responseCode":100}"#),
+            "100 — handle не найден"
+        );
         assert!(!doi_handle_exists("not json"));
     }
 

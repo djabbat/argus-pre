@@ -2809,10 +2809,7 @@ fn gate_window_hours() -> i64 {
 }
 
 /// Состояние гейта: (метрики окна, провален ли, с какого момента считаем).
-fn gate_state(
-    led: &Ledger,
-    sdir: &Path,
-) -> (ledger::Metrics, bool, chrono::DateTime<chrono::Utc>) {
+fn gate_state(led: &Ledger, sdir: &Path) -> (ledger::Metrics, bool, chrono::DateTime<chrono::Utc>) {
     let baseline = ledger::load_baseline(sdir);
     let (m, since) = led.gate_metrics(chrono::Utc::now(), gate_window_hours(), baseline);
     let bad = ledger::gate_failed(&m);
@@ -2980,7 +2977,11 @@ fn print_idle_report(sdir: &Path) {
     } else {
         "✅ гейт пройден"
     };
-    println!("\n── метрики idle-цикла (окно {} ч, с {}) ──", gate_window_hours(), since.to_rfc3339());
+    println!(
+        "\n── метрики idle-цикла (окно {} ч, с {}) ──",
+        gate_window_hours(),
+        since.to_rfc3339()
+    );
     println!(
         "циклов: {} (с идентификаторами {} · пробелов {})",
         m.cycles, m.id_cycles, m.gap_cycles
@@ -3004,7 +3005,11 @@ fn print_idle_report(sdir: &Path) {
     let (judged, acted) = stance_stats(&led.cycles);
     println!("stance: оценено {judged}, из них сдвинули p {acted}");
     println!("вердикт: {verdict}");
-    let duds = led.cycles.iter().filter(|c| (c.after - c.before).abs() < 1e-9).count();
+    let duds = led
+        .cycles
+        .iter()
+        .filter(|c| (c.after - c.before).abs() < 1e-9)
+        .count();
     println!(
         "насыщение: {duds} циклов без сдвига p (штраф 0.5^k при выборе вопроса; кэш судьи TTL {} дн.)",
         argus_pre::stance::llm::cache_ttl_days()

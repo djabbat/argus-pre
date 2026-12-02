@@ -1099,7 +1099,10 @@ pub fn set_baseline(state_dir: &Path, note: &str) -> std::io::Result<GateBaselin
         since: now_rfc3339(),
         note: note.to_string(),
     };
-    fs::write(&p, serde_json::to_string_pretty(&b).map_err(std::io::Error::other)?)?;
+    fs::write(
+        &p,
+        serde_json::to_string_pretty(&b).map_err(std::io::Error::other)?,
+    )?;
     Ok(b)
 }
 
